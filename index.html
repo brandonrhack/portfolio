@@ -514,14 +514,14 @@ function teamPage(p) {
     ? `<a class="site-card" href="${p.website}" target="_blank" rel="noopener" aria-label="Visit our team project website (opens in a new tab)">
         <span class="site-ic">${ICONS.globe}</span>
         <span class="site-title">Team Project Website</span>
-        <span class="site-text">See the full project write-up on our team's website.</span>
+        <span class="site-text">See the full project on our team's website.</span>
         <span class="btn btn-primary">Visit Website ${ICONS.out}</span>
         ${host ? `<span class="site-host">${host}</span>` : ""}
       </a>`
     : `<div class="site-card is-empty">
         <span class="site-ic">${ICONS.globe}</span>
         <span class="site-title">Team Project Website</span>
-        <span class="site-text">See the full project write-up on our team's website.</span>
+        <span class="site-text">See the full project on our team's website.</span>
         ${ph("Add your team website link")}
       </div>`;
   return `
