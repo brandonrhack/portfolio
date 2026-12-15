@@ -94,7 +94,7 @@ section{padding:96px 0}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px}
 .section-head h2{font-size:32px}
 .lede{color:var(--muted);font-size:19px;line-height:1.55;max-width:620px}
-.page-head{padding:88px 0 40px}
+.page-head{padding-top:88px;padding-bottom:40px}
 .page-head h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.035em;font-weight:700}
 .page-head .lede{margin-top:18px}
 
@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color
 .crumb{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);font-weight:500}
 .crumb svg{width:14px;height:14px}
 .crumb:hover{color:var(--text)}
-.cs-head{padding:56px 0 40px}
+.cs-head{padding-top:56px;padding-bottom:40px}
 .cs-head h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.035em;margin-top:24px}
 .cs-head .lede{margin-top:16px}
 .cs-head .tags{margin-top:20px}
@@ -242,6 +242,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color
 .box-label{font-size:17px;font-weight:600;margin-top:28px!important}
 .cs-sec>h2+.box-label{margin-top:0!important}
 
+/* ---------- Team project page ---------- */
+.team-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start;padding-top:24px;padding-bottom:96px}
+.team-photo .media{aspect-ratio:4/3}
+.team-photo .media:not(.empty){aspect-ratio:auto;background:transparent}
+.team-photo .media:not(.empty) img{height:auto}
+.site-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;color:var(--text);box-shadow:var(--shadow);transition:box-shadow .25s,border-color .25s,transform .25s}
+a.site-card:hover{color:var(--text);box-shadow:var(--shadow-hover);border-color:var(--line-strong);transform:translateY(-2px)}
+a.site-card:hover .btn-primary{background:var(--accent-hover)}
+.site-card.is-empty{border-style:dashed;border-color:var(--ph-line);background:var(--ph-bg);box-shadow:none}
+.site-ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--bg2);border:1px solid var(--line);color:var(--accent);margin-bottom:4px}
+.site-ic svg{width:22px;height:22px}
+.site-title{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.site-text{color:var(--muted);font-size:15px;line-height:1.55}
+.site-card .btn{width:100%;justify-content:center;margin-top:8px}
+.site-host{align-self:center;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+
 /* ---------- Contact ---------- */
 .doc-icon{width:52px;height:64px;border:1.5px solid var(--line-strong);border-radius:6px;display:grid;place-items:center;color:var(--accent);font-size:11px;font-weight:700;flex:none}
 .contact-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:720px}
@@ -269,13 +285,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color
   .skills>div+div{border-left:0;border-top:1px solid var(--line)}
   .cs-body{grid-template-columns:1fr;gap:0}
   .toc{display:none}
+  .team-layout{column-gap:32px}
   .facts{grid-template-columns:repeat(2,1fr)}
   .facts>div:nth-child(3){padding-left:0;border-left:0}
   .facts>div:nth-child(n+3){border-top:1px solid var(--line)}
 }
 @media (max-width:760px){
   body{font-size:16px}
-  .wrap{padding:0 20px}
+  .wrap{padding-left:20px;padding-right:20px}
   section{padding:64px 0}
   .menu-btn{display:block}
   .nav-links{position:absolute;top:calc(var(--nav-h) + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
@@ -294,11 +311,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 36px;font-size:14px;color
   .edu{grid-template-columns:1fr;gap:12px}
   .edu dl{grid-template-columns:1fr;gap:4px}
   .edu dd{margin-bottom:12px}
-  .page-head{padding:56px 0 28px}
+  .page-head{padding-top:56px;padding-bottom:28px}
+  .cs-head{padding-top:40px;padding-bottom:32px}
   .contact-list a,.contact-list .row{grid-template-columns:32px 1fr 20px}
   .contact-list .lbl{display:none}
   .pager{grid-template-columns:1fr}
   .pager .next{text-align:left}
+  .team-layout{grid-template-columns:1fr;gap:32px;padding-bottom:64px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
@@ -368,7 +387,9 @@ const EDUCATION = {
   clubs: ["Northeastern Electric Racing"]   // add more like: ["Club One", "Club Two"]
 };
 
-/* ---------- Skillbuilder project ----------
+/* ---------- Projects ----------
+   Projects appear on the Projects page in this order. Ones with
+   featured: true also appear on the Home page.
    Text: put your writing between the quotes. For more than one paragraph,
    use a list instead: ["First paragraph.", "Second paragraph."]
    Photos, videos, and the drawing: upload the file next to index.html and
@@ -377,6 +398,17 @@ const EDUCATION = {
    Anything left as "" shows as a blank box. */
 const PROJECTS = [
   {
+    // Team project: a short summary page with a link to your team's website
+    slug: "rube-goldberg-machine",
+    type: "team",
+    title: "Rube Goldberg Machine",
+    featured: true,
+    summary: "",          // one sentence, shown on the project card and under the title
+    image: "",            // photo of your team's stage, shown on the card and the project page
+    website: ""           // full link to your team's website, starting with https://
+  },
+  {
+    // Skillbuilder: full write-up on your own site
     slug: "mechanisms-skillbuilder",
     title: "Mechanisms Skillbuilder",
     featured: true,
@@ -411,6 +443,8 @@ const PROJECTS = [
 /* ===================================================================== */
 
 const ICONS = {
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   video:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3"/></svg>',
   drawing:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4l16 16H4Z"/><path d="M4 9h2M4 12h3M4 15h2M8 16h4l-4-4v4Z"/></svg>',
   chip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx=".5"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></svg>',
@@ -463,13 +497,43 @@ const withCap = (fig, cap) => `<div class="mcell">${fig}<p class="cap">${cap || 
 
 function projectCard(p) {
   return `<a class="card" href="#/projects/${p.slug}">
-    ${media(p.image || p.completed.photo, "Add project photo", p.title)}
+    ${media(p.image || (p.completed && p.completed.photo), "Add project photo", p.title)}
     <div class="card-body">
       <h3>${p.title}</h3>
       <p>${p.summary || ph("Add a one-sentence summary")}</p>
       <div class="card-foot" style="justify-content:flex-end"><span class="arrow">${ICONS.arrow}</span></div>
     </div>
   </a>`;
+}
+
+function teamPage(p) {
+  let host = "";
+  try { host = new URL(p.website).hostname; } catch (e) {}
+  if (host.startsWith("www.")) host = host.slice(4);
+  const site = p.website
+    ? `<a class="site-card" href="${p.website}" target="_blank" rel="noopener" aria-label="Visit our team project website (opens in a new tab)">
+        <span class="site-ic">${ICONS.globe}</span>
+        <span class="site-title">Team Project Website</span>
+        <span class="site-text">See the full project write-up on our team's website.</span>
+        <span class="btn btn-primary">Visit Website ${ICONS.out}</span>
+        ${host ? `<span class="site-host">${host}</span>` : ""}
+      </a>`
+    : `<div class="site-card is-empty">
+        <span class="site-ic">${ICONS.globe}</span>
+        <span class="site-title">Team Project Website</span>
+        <span class="site-text">See the full project write-up on our team's website.</span>
+        ${ph("Add your team website link")}
+      </div>`;
+  return `
+    <div class="wrap cs-head">
+      <a class="crumb" href="#/projects">${ICONS.back}All projects</a>
+      <h1>${p.title}</h1>
+      <p class="lede">${p.summary || ph("Add a one-sentence summary")}</p>
+    </div>
+    <div class="wrap team-layout">
+      <div class="team-photo">${media(p.image, "Add a photo of your team's stage", p.title)}</div>
+      <div class="team-link">${site}</div>
+    </div>`;
 }
 
 const pages = {
@@ -508,6 +572,7 @@ const pages = {
   project(slug) {
     const p = PROJECTS.find(x => x.slug === slug);
     if (!p) return notFound();
+    if (p.type === "team") return teamPage(p);
     const S = [
       ["context", "Project Context", textBox(p.context, "Why did you do this project? What were your goals?")],
       ["made", "What I Made", textBox(p.made, "Describe what you made and did.")],
